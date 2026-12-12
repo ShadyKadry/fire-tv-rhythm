@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shift Rhythm TV setup</title>
+  <style>
+    body { margin: 0; font: 24px/1.5 system-ui, sans-serif; background: #11131f; color: #e8e9f3; display: grid; place-items: center; min-height: 100vh; }
+    main { width: min(1100px, 90vw); }
+    h1 { font-size: 40px; margin: 0 0 16px; }
+    p { color: #9a9db5; margin: 8px 0; }
+    input { width: 100%; box-sizing: border-box; font: inherit; padding: 16px; border-radius: 12px; border: 2px solid #2e3350; background: #1a1d2e; color: #e8e9f3; }
+    button { font: inherit; font-weight: 600; padding: 16px 28px; border-radius: 12px; border: 2px solid #a78bfa; background: #a78bfa; color: #14102a; margin: 16px 16px 0 0; }
+    button.ghost { background: transparent; color: #e8e9f3; border-color: #2e3350; }
+    :focus { outline: 4px solid #f2b84b; outline-offset: 3px; }
+    #error { color: #f07178; min-height: 1.5em; }
+    code { color: #e8e9f3; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Shift Rhythm TV</h1>
+    <p>On your phone, open Shift Rhythm → <strong>Settings → Sync</strong> and copy the <strong>TV link</strong>. Type or paste it here.</p>
+    <p>Tip: the Fire TV app on your phone has a keyboard, which is easier than the remote.</p>
+    <form id="form">
+      <input id="url" type="url" inputmode="url" autocomplete="off" placeholder="https://shadykadry.github.io/shift-rhythm/?gist=…" autofocus>
+      <p id="error" role="alert"></p>
+      <button type="submit">Save and open</button>
+      <button type="button" class="ghost" id="plain">No sync: just the TV view</button>
+    </form>
+    <p>Press the remote's <code>☰</code> Menu button any time to come back here.</p>
+  </main>
+  <script>
+    function showError() {
+      document.getElementById('error').textContent = 'That isn’t a Shift Rhythm link. It should start with https://shadykadry.github.io/shift-rhythm/';
+    }
+    document.getElementById('form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var url = document.getElementById('url').value.trim();
+      if (!url) return showError();
+      location.href = 'rhythmtv://save?url=' + encodeURIComponent(url);
+    });
+    document.getElementById('plain').addEventListener('click', function () {
+      location.href = 'rhythmtv://default';
+    });
+  </script>
+</body>
+</html>
